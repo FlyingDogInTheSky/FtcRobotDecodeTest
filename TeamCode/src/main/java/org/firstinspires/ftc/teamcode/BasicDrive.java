@@ -35,6 +35,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import Components.DriveTrain;
+
 @TeleOp(name="Basic Drive", group="Linear OpMode")
 //@Disabled
 public class BasicDrive extends LinearOpMode {
@@ -45,23 +47,34 @@ public class BasicDrive extends LinearOpMode {
     private DcMotor br_motor = null;
     private DcMotor bl_motor = null;
 
+    // components
+    private DriveTrain drive_train = null;
+
     @Override
     public void runOpMode() {
-
         // get motors from hardwaremap
         fr_motor = hardwareMap.get(DcMotor.class, "fr");
         fl_motor = hardwareMap.get(DcMotor.class, "fl");
         br_motor = hardwareMap.get(DcMotor.class, "br");
         bl_motor = hardwareMap.get(DcMotor.class, "bl");
 
+        // create components
+        drive_train = new DriveTrain(fr_motor, fl_motor, br_motor, bl_motor);
+
+        // init
+        drive_train.init();
+
         // wait for match to start (driver presses PLAY)
         waitForStart();
 
         // game loop (repeats until match is over)
-        while(opModeIsActive()){
-
-
+        while (opModeIsActive()) {
+            drive_train.updateDriveTrain(
+                    // translational movement
+                    gamepad1.left_stick_x, gamepad1.left_stick_y,
+                    // turning
+                    gamepad1.right_stick_x
+            );
         }
-
     }
 }
