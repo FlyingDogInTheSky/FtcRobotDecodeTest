@@ -35,6 +35,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+
+import Components.AprilTagCamera;
 import Components.DriveTrain;
 
 @TeleOp(name="Basic Drive", group="Linear OpMode")
@@ -49,6 +52,7 @@ public class BasicDrive extends LinearOpMode {
 
     // components
     private DriveTrain drive_train = null;
+    private AprilTagCamera aprilTagCamera = null;
 
     @Override
     public void runOpMode() {
@@ -60,21 +64,45 @@ public class BasicDrive extends LinearOpMode {
 
         // create components
         drive_train = new DriveTrain(fr_motor, fl_motor, br_motor, bl_motor);
+        aprilTagCamera = new AprilTagCamera();
 
         // init
         drive_train.init();
+        aprilTagCamera.init(hardwareMap.get(WebcamName.class, "")); // TODO: add webcam name
 
         // wait for match to start (driver presses PLAY)
         waitForStart();
 
         // game loop (repeats until match is over)
         while (opModeIsActive()) {
+
+            // Only do april tag stuff when A is pressed on Player 1
+            double turn = gamepad1.right_stick_x;
+            if (gamepad1.a) {
+                // Check for april tags
+                aprilTagCamera.getDetections();
+
+                // print detected april tag ids
+                int[] april_tag_ids = aprilTagCamera.getCurrentAprilTagIDCodes();
+                for (int aprilTagId : april_tag_ids) {
+                    telemetry.addData("TagID", aprilTagId);
+                }
+                if (april_tag_ids.length == 0) {
+                    telemetry.addData("No tags detected", null);
+                }
+
+                // get movement data from april tags
+                turn = aprilTagCamera.getTurretMovement()[0];
+            }
+
+            // driving
             drive_train.updateDriveTrain(
                     // translational movement
                     gamepad1.left_stick_x, gamepad1.left_stick_y,
                     // turning
-                    gamepad1.right_stick_x
+                    turn
             );
+            telemetry.update();
         }
     }
 }

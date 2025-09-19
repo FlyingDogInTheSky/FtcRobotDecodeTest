@@ -18,8 +18,8 @@ public class DriveTrain {
     public void init(){
         fr_motor.setDirection(DcMotorSimple.Direction.FORWARD);
         fl_motor.setDirection(DcMotorSimple.Direction.FORWARD);
-        br_motor.setDirection(DcMotorSimple.Direction.FORWARD);
-        bl_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        br_motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        bl_motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         fr_motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         fl_motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

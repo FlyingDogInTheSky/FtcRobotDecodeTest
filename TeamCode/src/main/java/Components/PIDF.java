@@ -1,12 +1,12 @@
 package Components;
 
 public class PIDF {
-    double p, i, d, f;
+    private double p, i, d, f;
 
-    double prev = 0;
-    double integral = 0;
-    long prev_time = 0;
-    boolean started = false;
+    private double prev = 0;
+    private double integral = 0;
+    private long prev_time = 0;
+    private boolean started = false;
 
     public PIDF(double P, double I, double D, double F){
         set_values(P, I, D, F);
