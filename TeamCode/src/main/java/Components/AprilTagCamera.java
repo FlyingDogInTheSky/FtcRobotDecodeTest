@@ -46,6 +46,10 @@ public class AprilTagCamera {
         return id;
     }
 
+    public void resetPID(){
+        base_pidf.reset();
+    }
+
     // Returns base rotation and vertical rotation of a shooting turret at specified offset
     // TODO: Add up/down movement
     public double[] getTurretMovement(){

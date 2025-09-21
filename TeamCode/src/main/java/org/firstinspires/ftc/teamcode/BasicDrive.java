@@ -78,6 +78,10 @@ public class BasicDrive extends LinearOpMode {
 
             // Only do april tag stuff when A is pressed on Player 1
             double turn = gamepad1.right_stick_x;
+            // Reset the PID at start of tracking
+            if (gamepad1.aWasPressed()){
+                aprilTagCamera.resetPID();
+            }
             if (gamepad1.a) {
                 // Check for april tags
                 aprilTagCamera.getDetections();
